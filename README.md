@@ -31,3 +31,5 @@ CREATE TABLE brukere (
     passord VARCHAR(255) NOT NULL
 );
 ``` 
+
+cahnge the password ect
