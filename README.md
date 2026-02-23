@@ -1,26 +1,32 @@
+# Fraværlator (Next.js rewrite)
+
+Hele prosjektet er skrevet om til én Next.js-app med:
+
+- Frontend i Next.js App Router
+- API-ruter i `app/api/*`
+- MySQL for brukere
+- `bcrypt` hashing for passord
+- cookie-basert innlogging med JWT
+
+## 1) Installer avhengigheter
+
 ```bash
-python3 -m .venv venv
-pip install flask flask-cors pymysql bcrypt python-dotenv
-source .venv/bin/activate
-cd frontend
 npm install
-cd .. 
 ```
 
-to run auth do 
+## 2) Miljøvariabler
+
+Lag `.env.local` basert på `.env.example`.
+
 ```bash
-cd backend
-source .venv/bin/activate
-python3 app.py
-```
-the wvebsite do
-```bash
-cd frontend
-npm run dev
+copy .env.example .env.local
 ```
 
-you will need a mysql database with
-```mysql
+Fyll inn dine verdier.
+
+## 3) Opprett database
+
+```sql
 CREATE DATABASE fraver_db;
 
 USE fraver_db;
@@ -30,6 +36,17 @@ CREATE TABLE brukere (
     brukernavn VARCHAR(100) NOT NULL UNIQUE,
     passord VARCHAR(255) NOT NULL
 );
-``` 
+```
 
-cahnge the password ect
+## 4) Start prosjektet
+
+```bash
+npm run dev
+```
+
+Åpne `http://localhost:3000`.
+
+## Ruter
+
+- Side: `/`, `/about`, `/login`, `/register`, `/minside`
+- API: `/api/register`, `/api/login`, `/api/logout`, `/api/me`, `/api/bruker/:brukernavn`
